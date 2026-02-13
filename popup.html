@@ -24,8 +24,16 @@
       </div>
     </section>
 
-    <section id="palette" class="palette" aria-live="polite">
-      <div class="empty">Waiting for the page…</div>
+    <section>
+      <h2 class="section-title">Top by frequency</h2>
+      <div id="palette" class="palette" aria-live="polite">
+        <div class="empty">Waiting for the page…</div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Hue ordered</h2>
+      <div id="palette-hue" class="palette" aria-live="polite"></div>
     </section>
   </main>
 
@@ -33,6 +41,8 @@
     <button class="swatch" data-hex="">
       <span class="swatch__color"></span>
       <span class="swatch__hex"></span>
+      <span class="swatch__bar"></span>
+      <span class="swatch__meta"></span>
     </button>
   </template>
 

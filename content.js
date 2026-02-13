@@ -69,32 +69,47 @@
   };
 
   const collectColors = () => {
-    const colors = new Set();
+    const colorCounts = new Map();
     const elements = document.querySelectorAll('*');
+
+    const bump = (hex, source) => {
+      if (!hex) return;
+      const entry = colorCounts.get(hex) || { count: 0, props: new Set() };
+      entry.count += 1;
+      if (source) entry.props.add(source);
+      colorCounts.set(hex, entry);
+    };
 
     for (const el of elements) {
       const cs = getComputedStyle(el);
       for (const prop of props) {
-        const hex = toHex(cs[prop]);
-        if (hex) colors.add(hex);
+        bump(toHex(cs[prop]), prop);
       }
       if (cs.backgroundImage && cs.backgroundImage !== 'none') {
         const matches = cs.backgroundImage.match(bgColorPattern) || [];
         for (const m of matches) {
-          const hex = toHex(m);
-          if (hex) colors.add(hex);
+          bump(toHex(m), 'backgroundImage');
         }
       }
     }
 
-    const sorted = Array.from(colors).sort((a, b) => {
-      const ha = hexToHsl(a);
-      const hb = hexToHsl(b);
+    const colors = Array.from(colorCounts.entries()).map(([hex, data]) => ({
+      hex,
+      count: data.count,
+      props: Array.from(data.props)
+    }));
+
+    colors.sort((a, b) => b.count - a.count);
+    const maxCount = colors[0]?.count || 0;
+
+    const hslSorted = [...colors].sort((a, b) => {
+      const ha = hexToHsl(a.hex);
+      const hb = hexToHsl(b.hex);
       if (ha.h === hb.h) return ha.l - hb.l;
       return ha.h - hb.h;
     });
 
-    return { colors: sorted, totalScanned: elements.length };
+    return { colors, maxCount, totalScanned: elements.length, hslSorted };
   };
 
   chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
