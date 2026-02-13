@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Color Lift</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero__text">
+      <p class="eyebrow">Chrome Helper</p>
+      <h1>Color Lift</h1>
+      <p class="lede">Lift every color on the current page, see a curated palette, and copy what you need.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="status">
+      <div id="status-label">Scanning…</div>
+      <div class="actions">
+        <button id="copy-all" disabled>Copy all</button>
+        <button id="refresh">Rescan</button>
+      </div>
+    </section>
+
+    <section id="palette" class="palette" aria-live="polite">
+      <div class="empty">Waiting for the page…</div>
+    </section>
+  </main>
+
+  <template id="swatch-template">
+    <button class="swatch" data-hex="">
+      <span class="swatch__color"></span>
+      <span class="swatch__hex"></span>
+    </button>
+  </template>
+
+  <script src="popup.js"></script>
+</body>
+</html>
